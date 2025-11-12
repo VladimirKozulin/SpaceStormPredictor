@@ -1,0 +1,249 @@
+/* ============================================
+   Карточки и дашборд
+   ============================================ */
+
+.dashboard-section {
+    width: 100%;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card h2 {
+    font-size: 1.3em;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* ============================================
+   Карточка прогноза
+   ============================================ */
+
+.probability {
+    font-size: 4.5em;
+    font-weight: 800;
+    text-align: center;
+    margin: var(--spacing-md) 0;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+.storm-level {
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 600;
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius);
+    margin: var(--spacing-md) 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Уровни опасности */
+.level-none {
+    background: linear-gradient(135deg, #00e676, #00c853);
+    color: #fff;
+}
+
+.level-minor {
+    background: linear-gradient(135deg, #ffd600, #ffab00);
+    color: #000;
+}
+
+.level-moderate {
+    background: linear-gradient(135deg, #ff9800, #ff6f00);
+    color: #fff;
+}
+
+.level-strong {
+    background: linear-gradient(135deg, #ff5722, #d84315);
+    color: #fff;
+}
+
+.level-severe {
+    background: linear-gradient(135deg, #f44336, #c62828);
+    color: #fff;
+}
+
+.level-extreme {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    color: #fff;
+    animation: pulse-danger 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+    50% { box-shadow: 0 0 20px 10px rgba(211, 47, 47, 0); }
+}
+
+/* ============================================
+   Строки данных
+   ============================================ */
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.data-row:last-child {
+    border-bottom: none;
+}
+
+.data-label {
+    color: var(--text-secondary);
+    font-size: 0.95em;
+}
+
+.data-value {
+    font-weight: 600;
+    color: var(--accent-primary);
+    font-size: 1.1em;
+}
+
+/* ============================================
+   Описание
+   ============================================ */
+
+.description {
+    background: rgba(255, 255, 255, 0.03);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    border-left: 3px solid var(--accent-primary);
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   Карточка с параметрами
+   ============================================ */
+
+.parameters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.parameter-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.parameter-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent-primary);
+}
+
+.parameter-label {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.parameter-value {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--accent-primary);
+}
+
+.parameter-unit {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+/* ============================================
+   Индикаторы и прогресс-бары
+   ============================================ */
+
+.confidence-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: var(--spacing-xs);
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* ============================================
+   Адаптивность
+   ============================================ */
+
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    
+    .probability {
+        font-size: 3.5em;
+    }
+    
+    .parameters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

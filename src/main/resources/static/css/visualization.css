@@ -1,0 +1,221 @@
+/* ============================================
+   3D Визуализация
+   ============================================ */
+
+.visualization-section {
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+}
+
+.visualization-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-header h2 {
+    margin: 0;
+}
+
+.visualization-controls {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--accent-primary);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   Three.js контейнер
+   ============================================ */
+
+.three-container {
+    width: 100%;
+    height: 500px;
+    background: radial-gradient(ellipse at center, #1a1f3a 0%, #0a0e27 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.three-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ============================================
+   Легенда
+   ============================================ */
+
+.visualization-legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.3);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 0 0 10px currentColor;
+}
+
+/* ============================================
+   Информационные подсказки
+   ============================================ */
+
+.visualization-info {
+    position: absolute;
+    top: var(--spacing-md);
+    left: var(--spacing-md);
+    background: rgba(10, 14, 39, 0.9);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    max-width: 250px;
+    z-index: 10;
+}
+
+.visualization-info h4 {
+    color: var(--accent-primary);
+    margin-bottom: var(--spacing-xs);
+    font-size: 1em;
+}
+
+.visualization-info p {
+    margin: 4px 0;
+    line-height: 1.4;
+}
+
+/* ============================================
+   Индикаторы параметров на визуализации
+   ============================================ */
+
+.viz-indicators {
+    position: absolute;
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    z-index: 10;
+}
+
+.viz-indicator {
+    background: rgba(10, 14, 39, 0.9);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85em;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    min-width: 200px;
+}
+
+.viz-indicator-label {
+    color: var(--text-muted);
+}
+
+.viz-indicator-value {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+/* ============================================
+   Анимации для визуализации
+   ============================================ */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ============================================
+   Адаптивность
+   ============================================ */
+
+@media (max-width: 768px) {
+    .three-container {
+        height: 350px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        align-items: flex-start;
+    }
+    
+    .visualization-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .visualization-legend {
+        gap: var(--spacing-sm);
+    }
+    
+    .viz-indicators {
+        bottom: var(--spacing-sm);
+        right: var(--spacing-sm);
+    }
+    
+    .viz-indicator {
+        min-width: 150px;
+        font-size: 0.75em;
+    }
+}
+
+@media (max-width: 480px) {
+    .three-container {
+        height: 300px;
+    }
+    
+    .visualization-info {
+        font-size: 0.75em;
+        max-width: 180px;
+    }
+}
