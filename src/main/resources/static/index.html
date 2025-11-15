@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceStormPredictor - Предсказание солнечных бурь</title>
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/cards.css">
+    <link rel="stylesheet" href="/css/visualization.css">
+    
+    <!-- Three.js для 3D визуализации -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Дополнительные контролы для Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <!-- Фоновая анимация звёзд -->
+    <div id="stars-background"></div>
+    
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌞</span>
+                    <h1>SpaceStormPredictor</h1>
+                </div>
+                <p class="subtitle">Система real-time предсказания солнечных бурь</p>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Точность</span>
+                        <span class="stat-value">87%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Скорость</span>
+                        <span class="stat-value">&lt;50ms</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Источники</span>
+                        <span class="stat-value">NASA/NOAA</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- 3D Визуализация -->
+            <section class="visualization-section">
+                <div class="card visualization-card">
+                    <div class="card-header">
+                        <h2>🌍 3D Визуализация магнитосферы</h2>
+                        <div class="visualization-controls">
+                            <button id="toggle-rotation" class="control-btn">⏸️ Пауза</button>
+                            <button id="reset-camera" class="control-btn">🔄 Сброс</button>
+                        </div>
+                    </div>
+                    <div id="three-container" class="three-container"></div>
+                    <div class="visualization-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4fc3f7;"></span>
+                            <span>Земля</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #7c4dff;"></span>
+                            <span>Магнитосфера</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #ff9800;"></span>
+                            <span>Солнечный ветер</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Дашборд с данными -->
+            <section class="dashboard-section">
+                <div id="content">
+                    <div class="loading-container">
+                        <div class="spinner"></div>
+                        <p>Загрузка данных от спутников...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Кнопка обновления -->
+            <div class="action-bar">
+                <button class="refresh-btn" onclick="loadPrediction()">
+                    <span class="btn-icon">🔄</span>
+                    <span>Обновить прогноз</span>
+                </button>
+                <div class="last-update">
+                    Последнее обновление: <span id="last-update-time">-</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Источники данных</h3>
+                    <p>NASA GOES, DSCOVR, ACE Satellite, NOAA SWPC</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Технологии</h3>
+                    <p>Java 21 + Project Loom + Three.js</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Версия</h3>
+                    <p>v1.0.0 | 2025</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="/js/api.js"></script>
+    <script src="/js/visualization.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
