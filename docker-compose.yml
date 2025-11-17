@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # SpaceStormPredictor - Основное приложение
+  # ============================================
+  spacestorm-predictor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    image: spacestorm-predictor:latest
+    container_name: spacestorm-predictor
+    
+    # Порты
+    ports:
+      - "8080:8080"
+    
+    # Переменные окружения
+    environment:
+      # Spring Boot
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=8080
+      
+      # Логирование
+      - LOGGING_LEVEL_ROOT=INFO
+      - LOGGING_LEVEL_COM_SPACESTORM=DEBUG
+      
+      # Настройки предсказателя
+      - SPACESTORM_PREDICTOR_UPDATE_INTERVAL=10000
+      - SPACESTORM_PREDICTOR_MIN_CONFIDENCE=0.5
+      
+      # HTTP клиент
+      - SPACESTORM_HTTP_CONNECT_TIMEOUT=10000
+      - SPACESTORM_HTTP_READ_TIMEOUT=10000
+      
+      # JVM параметры
+      - JAVA_OPTS=-XX:+UseZGC -XX:+UseStringDeduplication -Xms256m -Xmx512m
+    
+    # Volumes для логов
+    volumes:
+      - ./logs:/app/logs
+    
+    # Политика перезапуска
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    # Сеть
+    networks:
+      - spacestorm-network
+    
+    # Ограничения ресурсов
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    
+    # Метки для мониторинга
+    labels:
+      - "com.spacestorm.service=predictor"
+      - "com.spacestorm.version=1.0.0"
+
+# ============================================
+# Сети
+# ============================================
+networks:
+  spacestorm-network:
+    driver: bridge
+    name: spacestorm-network
+
+# ============================================
+# Volumes
+# ============================================
+volumes:
+  spacestorm-logs:
+    driver: local
