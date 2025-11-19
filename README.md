@@ -483,31 +483,3 @@ Get-Content logs\spacestorm.log -Wait -Tail 50
 ```bash
 tail -f logs/spacestorm.log
 ```
-
-## 🤝 Вклад в проект
-
-Мы приветствуем вклад в развитие проекта! Пожалуйста:
-
-1. Форкните репозиторий
-2. Создайте ветку для новой функции
-3. Внесите изменения
-4. Создайте Pull Request
-
-## 📄 Лицензия
-
-MIT License - см. файл LICENSE
-
-## 👥 Авторы
-
-SpaceStormPredictor Team
-
-## 🙏 Благодарности
-
-- NASA и NOAA за открытые данные о космической погоде
-- OpenJDK за Java 21 и Project Loom
-- Spring Team за Spring Boot
-- Three.js за библиотеку 3D графики
-
----
-
-**Сделано с ❤️ для науки и человечества** 🌌
